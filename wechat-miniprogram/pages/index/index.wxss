@@ -1,0 +1,12 @@
+.lobby { min-height: 100vh; box-sizing: border-box; padding: 110rpx 54rpx 50rpx; position: relative; overflow: hidden; background: radial-gradient(circle at 52% 20%, rgba(42,128,101,.22), transparent 48%), #020a08; }
+.glow { position: absolute; width: 720rpx; height: 720rpx; border-radius: 50%; left: -120rpx; top: -160rpx; background: radial-gradient(circle, rgba(87,239,182,.16), transparent 65%); pointer-events: none; }
+.brand { color: rgba(157,255,220,.56); letter-spacing: 8rpx; font-size: 22rpx; }
+.title { margin-top: 26rpx; font-size: 96rpx; font-weight: 700; letter-spacing: 6rpx; color: #f0fff9; }
+.title text { color: #67e8c2; }
+.subtitle { margin-top: 8rpx; color: rgba(206,246,232,.58); font-size: 26rpx; letter-spacing: 4rpx; }
+.rules { margin-top: 56rpx; display: flex; flex-direction: column; gap: 16rpx; color: rgba(204,245,231,.65); font-size: 24rpx; }
+.actions { margin-top: 64rpx; display: flex; flex-direction: column; gap: 20rpx; }
+.primary { background: linear-gradient(100deg, #57efb6, #9cffd7); color: #03241b; font-weight: 700; font-size: 32rpx; height: 92rpx; line-height: 92rpx; }
+.ghost { background: rgba(255,255,255,.04); color: #c9fff0; border: 1rpx solid rgba(102,255,208,.22); font-size: 27rpx; height: 78rpx; line-height: 78rpx; }
+.tip { margin-top: 32rpx; color: rgba(192,234,220,.38); font-size: 20rpx; line-height: 1.8; text-align: center; }
+ad { margin-top: 30rpx; }

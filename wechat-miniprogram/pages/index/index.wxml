@@ -1,0 +1,17 @@
+<view class="lobby">
+  <view class="glow"></view>
+  <view class="brand">SERPENT ARENA</view>
+  <view class="title">蛇域<text>争锋</text></view>
+  <view class="subtitle">以身为刃，化龙称王</view>
+  <view class="rules">
+    <view>15 条高智能 AI 掠食者</view>
+    <view>八段生态 · 三选一永久进化</view>
+    <view>18,000 × 13,500 猎场</view>
+  </view>
+  <view class="actions">
+    <button class="primary" bindtap="startGame">进入蛇域</button>
+    <button class="ghost" bindtap="showHelp">玩法说明</button>
+  </view>
+  <ad wx:if="{{bannerAdUnitId}}" unit-id="{{bannerAdUnitId}}" ad-type="banner" ad-theme="dark" binderror="onAdError"></ad>
+  <view class="tip">游戏运行在微信 WebView 中 · 横屏开始 · 结束后可观看广告再开一局</view>
+</view>

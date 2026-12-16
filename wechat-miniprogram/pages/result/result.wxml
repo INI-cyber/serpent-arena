@@ -1,0 +1,18 @@
+<view class="result">
+  <view class="kicker">{{victory ? 'VICTORY / 猎场征服' : 'DEFEAT / 狩猎终结'}}</view>
+  <view class="title">{{victory ? '你征服了蛇域' : '你已陨落'}}</view>
+  <view class="score">{{score}}</view>
+  <view class="stats">
+    <view><b>#{{rank}}</b><span>排名</span></view>
+    <view><b>{{kills}}</b><span>斩首</span></view>
+    <view><b>{{length}}</b><span>体长</span></view>
+  </view>
+  <view class="meta">{{nickname}} · 存活 {{survivedText}}</view>
+  <ad wx:if="{{bannerAdUnitId}}" unit-id="{{bannerAdUnitId}}" ad-type="banner" ad-theme="dark" binderror="onAdError"></ad>
+  <view class="actions">
+    <button class="primary" bindtap="playAgain">再来一局</button>
+    <button wx:if="{{rewardedAdUnitId}}" class="reward" bindtap="showRewardAd">看广告再来一局</button>
+    <button class="ghost" bindtap="backLobby">返回大厅</button>
+  </view>
+  <view class="tip">广告仅在大厅和结算页展示；游戏内不打断操作。</view>
+</view>

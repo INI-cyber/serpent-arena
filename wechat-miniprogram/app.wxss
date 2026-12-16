@@ -1,0 +1,2 @@
+page { background: #020a08; color: #e9fff8; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+button { border-radius: 12rpx; }

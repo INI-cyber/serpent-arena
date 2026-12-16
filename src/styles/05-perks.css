@@ -1,0 +1,559 @@
+/* 永久增益：进化三选一与 HUD 徽章。 */
+.perk-screen {
+  z-index: 30;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(84, 255, 208, 0.09), transparent 52%),
+    rgba(2, 11, 9, 0.58);
+  backdrop-filter: blur(5px);
+}
+
+.perk-panel {
+  width: min(1050px, 94vw);
+  max-height: min(86vh, 760px);
+  overflow: auto;
+  padding: clamp(20px, 3.2vw, 34px);
+  border: 1px solid rgba(128, 255, 216, 0.22);
+  background:
+    linear-gradient(145deg, rgba(10, 38, 30, 0.96), rgba(3, 17, 14, 0.97)),
+    radial-gradient(ellipse at 80% 0%, rgba(95, 246, 255, 0.1), transparent 45%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.025) inset;
+}
+
+.perk-panel h2 {
+  margin: 4px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 4vw, 46px);
+  letter-spacing: 0.04em;
+  color: #eafff6;
+}
+
+.perk-panel .panel-sub {
+  margin: 0 0 20px;
+  color: rgba(190, 236, 219, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.perk-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 14px;
+}
+
+.perk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 230px;
+  padding: 18px 17px 16px;
+  border: 1px solid rgba(150, 244, 220, 0.18);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 15% 0%, var(--pc, rgba(147, 245, 198, 0.15)), transparent 55%),
+    linear-gradient(155deg, rgba(17, 49, 40, 0.9), rgba(5, 22, 18, 0.94));
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.perk-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pc, rgba(147, 245, 198, 0.4)), transparent);
+  opacity: 0.7;
+}
+
+.perk-card:hover,
+.perk-card:focus-visible,
+.perk-card.is-selected {
+  transform: translateY(-4px);
+  border-color: rgba(190, 255, 230, 0.46);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35), 0 0 28px var(--pc, rgba(147, 245, 198, 0.12));
+  outline: none;
+}
+
+.perk-card.is-selected {
+  border-color: rgba(218, 255, 238, 0.82);
+  box-shadow: 0 0 0 1px rgba(218, 255, 238, 0.18), 0 18px 38px rgba(0, 0, 0, 0.38), 0 0 34px var(--pc, rgba(147, 245, 198, 0.2));
+}
+
+.perk-card:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.perk-card[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.perk-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 13px;
+  border: 1px solid var(--pc, #93f5c6);
+  border-radius: 11px;
+  background: rgba(2, 19, 15, 0.5);
+  color: var(--pc, #93f5c6);
+  font-family: var(--font-display);
+  font-size: 24px;
+  text-shadow: 0 0 14px var(--pc, #93f5c6);
+  box-shadow: 0 0 18px rgba(147, 245, 198, 0.08) inset;
+}
+
+.perk-rarity {
+  color: var(--pc, #93f5c6);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.perk-card h3 {
+  margin: 4px 0 8px;
+  color: #effff9;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.perk-card p {
+  margin: 0;
+  color: rgba(190, 233, 218, 0.76);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.perk-tip {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 13px;
+  color: var(--pc, #93f5c6);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.perk-note {
+  margin: 8px 0 0;
+  color: rgba(153, 201, 187, 0.52);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+/* HUD 内的永久增益徽章。 */
+.perk-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+  min-height: 0;
+}
+
+.perk-tray.is-hidden {
+  display: none;
+}
+
+.perk-chip {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--pc, rgba(147, 245, 198, 0.45));
+  border-radius: 5px;
+  background: rgba(3, 20, 16, 0.62);
+  color: var(--pc, #93f5c6);
+  font-family: var(--font-display);
+  font-size: 10px;
+  text-shadow: 0 0 8px var(--pc, #93f5c6);
+  box-shadow: 0 0 7px rgba(147, 245, 198, 0.07);
+}
+
+@media (max-width: 880px) {
+  .perk-panel {
+    width: min(94vw, 680px);
+    max-height: 90vh;
+    padding: 18px 16px;
+  }
+
+  .perk-choices {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 13px 0 10px;
+  }
+
+  .perk-card {
+    min-height: 0;
+    padding: 13px 14px;
+  }
+
+  .perk-icon {
+    width: 38px;
+    height: 38px;
+    float: left;
+    margin: 0 12px 6px 0;
+    font-size: 20px;
+  }
+
+  .perk-card h3 {
+    margin: 1px 0 4px;
+    font-size: 17px;
+  }
+
+  .perk-tip {
+    padding-top: 8px;
+  }
+}
+
+@media (max-height: 540px) {
+  .perk-panel {
+    width: min(96vw, 900px);
+    max-height: 94vh;
+    padding: 13px 16px;
+  }
+
+  .perk-panel .panel-kicker {
+    font-size: 8px;
+  }
+
+  .perk-panel h2 {
+    font-size: 23px;
+    margin: 2px 0;
+  }
+
+  .perk-panel .panel-sub {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+  .perk-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 9px 0 7px;
+  }
+
+  .perk-card {
+    min-height: 0;
+    padding: 10px 11px;
+  }
+
+  .perk-icon {
+    float: none;
+    width: 30px;
+    height: 30px;
+    margin: 0 0 5px;
+    font-size: 16px;
+  }
+
+  .perk-rarity {
+    font-size: 7px;
+  }
+
+  .perk-card h3 {
+    font-size: 14px;
+    margin: 2px 0 4px;
+  }
+
+  .perk-card p {
+    font-size: 9px;
+    line-height: 1.42;
+  }
+
+  .perk-tip {
+    padding-top: 5px;
+    font-size: 8px;
+  }
+
+  .perk-note {
+    display: none;
+  }
+}
+
+.perk-codex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.perk-codex-card {
+  display: flex;
+  gap: 9px;
+  padding: 10px 11px;
+  border: 1px solid rgba(150, 244, 220, 0.12);
+  border-radius: 9px;
+  background: rgba(8, 28, 22, 0.5);
+}
+
+.perk-codex-glyph {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pc, #93f5c6);
+  border-radius: 7px;
+  color: var(--pc, #93f5c6);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.perk-codex-card h5 {
+  margin: 0;
+  color: #effff9;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.perk-codex-card small {
+  display: block;
+  margin: 1px 0 4px;
+  color: var(--pc, #93f5c6);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.perk-codex-card p {
+  margin: 0;
+  color: rgba(186, 229, 214, 0.64);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+@media (max-height: 540px) {
+  .perk-codex-grid { grid-template-columns: 1fr 1fr; }
+}
+
+
+/* 操作设置 */
+.settings-screen {
+  z-index: 110;
+  background: rgba(2, 11, 9, 0.84);
+  backdrop-filter: blur(5px);
+}
+
+.settings-panel {
+  width: min(620px, 92vw);
+  max-height: 88vh;
+  overflow: auto;
+  padding: 24px 26px;
+}
+
+.settings-panel h2 {
+  margin: 3px 0 5px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  margin: 18px 0 10px;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid rgba(150, 244, 220, 0.13);
+  border-radius: 9px;
+  background: rgba(6, 26, 20, 0.48);
+  color: rgba(200, 242, 226, 0.82);
+  font-size: 11px;
+}
+
+.setting-row span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.setting-row b {
+  color: var(--jade-bright);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.setting-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--jade);
+  cursor: pointer;
+}
+
+.settings-note {
+  margin: 8px 0 16px;
+  color: rgba(164, 209, 193, 0.58);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.settings-actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 720px) {
+  .settings-panel { padding: 17px 16px; }
+  .settings-grid { grid-template-columns: 1fr; gap: 8px; }
+  .settings-panel h2 { font-size: 23px; }
+}
+
+@media (max-height: 540px) {
+  .settings-panel { width: min(94vw, 680px); padding: 13px 16px; }
+  .settings-panel h2 { font-size: 21px; }
+  .settings-grid { grid-template-columns: 1fr 1fr; gap: 7px 10px; margin: 9px 0 7px; }
+  .setting-row { padding: 6px 9px; gap: 3px; font-size: 9px; }
+  .settings-note { margin: 4px 0 8px; font-size: 8px; }
+}
+
+
+/* 性能与简化界面设置 */
+.settings-section {
+  margin: 14px 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(154, 244, 210, 0.1);
+}
+
+.settings-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.settings-section-head h3 {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.settings-section-head span {
+  color: rgba(154, 244, 210, 0.34);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.settings-choice-row .fps-choice {
+  display: flex;
+  gap: 6px;
+}
+
+.fps-btn {
+  min-width: 92px;
+  padding: 8px 12px;
+  border: 1px solid rgba(154, 244, 210, 0.18);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  background: rgba(3, 17, 13, 0.55);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.fps-btn.is-active {
+  border-color: rgba(91, 240, 183, 0.55);
+  color: var(--jade-bright);
+  background: rgba(19, 73, 56, 0.46);
+  box-shadow: 0 0 14px rgba(91, 240, 183, 0.08);
+}
+
+.setting-switch-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.setting-switch-row small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(164, 209, 193, 0.52);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.switch {
+  position: relative;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 21px;
+  display: block;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.switch i {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  border: 1px solid rgba(154, 244, 210, 0.2);
+  background: rgba(3, 17, 13, 0.7);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.switch i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(180, 222, 207, 0.7);
+  transition: transform .2s ease, background .2s ease;
+}
+
+.switch input:checked + i {
+  border-color: rgba(91, 240, 183, 0.5);
+  background: rgba(20, 91, 68, 0.6);
+}
+
+.switch input:checked + i::after {
+  transform: translateX(16px);
+  background: var(--jade-bright);
+}
+
+/* 收起式简化界面：只留核心积分与操作。 */
+body.simplified-ui .leaderboard,
+body.simplified-ui .run-meta,
+body.simplified-ui .kill-feed,
+body.simplified-ui .buff-tray,
+body.simplified-ui .boost-panel,
+body.simplified-ui .minimap-panel,
+body.simplified-ui .perk-tray,
+body.simplified-ui .score-evolution,
+body.simplified-ui .score-satiety {
+  display: none !important;
+}
+
+body.simplified-ui .hud-toggle-btn {
+  color: var(--amber);
+  border-color: rgba(255, 201, 120, 0.32);
+}
+
+.hud-toggle-btn.is-active {
+  color: var(--amber);
+  border-color: rgba(255, 201, 120, 0.34);
+  background: rgba(255, 201, 120, 0.08);
+}

@@ -1,0 +1,17 @@
+{
+  "description": "蛇域争锋 · 微信小程序 web-view 套壳 + 广告位",
+  "packOptions": { "ignore": [] },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.6.0",
+  "appid": "touristappid",
+  "projectname": "serpent-arena-wechat",
+  "miniprogramRoot": "./"
+}

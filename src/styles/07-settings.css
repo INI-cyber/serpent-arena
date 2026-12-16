@@ -1,0 +1,147 @@
+/* 1.13 设置、触控布局、FPS监测与UI开关 */
+.settings-panel-wide { width: min(94vw, 880px); max-height: 92vh; overflow-y: auto; }
+.settings-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.settings-columns .settings-section { margin: 0; }
+.segmented { display: flex; gap: 4px; padding: 3px; border: 1px solid rgba(143,255,208,.16); border-radius: 8px; background: rgba(2,17,14,.55); }
+.segmented button { border: 0; border-radius: 6px; padding: 5px 9px; color: rgba(212,244,230,.66); background: transparent; font: 600 9px/1 var(--font-mono); cursor: pointer; }
+.segmented button.is-active { color: #061a14; background: linear-gradient(120deg, #8dffd0, #e6d08a); }
+.settings-select { min-width: 96px; border: 1px solid rgba(143,255,208,.18); border-radius: 7px; padding: 6px 8px; color: #eafff5; background: #071712; font: 500 10px/1 var(--font-mono); }
+.ui-toggle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px 8px; margin: 4px 0 8px; }
+.ui-toggle-grid label { display: flex; align-items: center; gap: 6px; min-height: 24px; color: rgba(214,242,230,.75); font-size: 10px; cursor: pointer; }
+.ui-toggle-grid input { position: absolute; opacity: 0; pointer-events: none; }
+.ui-toggle-grid i { width: 11px; height: 11px; border: 1px solid rgba(143,255,208,.3); border-radius: 3px; background: rgba(0,0,0,.2); transition: background .15s; }
+.ui-toggle-grid input:checked + i { background: #8dffd0; box-shadow: 0 0 8px rgba(141,255,208,.45); }
+.ui-all-btn { margin-top: 2px; }
+.settings-grid-three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.layout-board { position: relative; width: 100%; aspect-ratio: 16/7.5; margin: 8px 0 10px; overflow: hidden; border: 1px solid rgba(143,255,208,.16); border-radius: 10px; background: radial-gradient(ellipse at 50% 40%, rgba(31,92,70,.3), rgba(2,10,8,.78)); touch-action: none; }
+.layout-board-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(141,255,208,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(141,255,208,.055) 1px, transparent 1px); background-size: 24px 24px; pointer-events: none; }
+.layout-pad { position: absolute; display: grid; place-items: center; border: 1px solid rgba(141,255,208,.55); background: rgba(7,32,25,.85); color: #d9fff0; font: 600 9px/1 var(--font-mono); letter-spacing: .08em; cursor: grab; user-select: none; touch-action: none; box-shadow: 0 0 14px rgba(72,220,168,.18); transform: translate(-50%, 50%); }
+.layout-pad:active { cursor: grabbing; }
+.layout-joy { width: 64px; height: 64px; border-radius: 50%; }
+.layout-boost { width: 58px; height: 58px; border-radius: 50%; border-color: rgba(255,205,120,.6); color: #ffe0a4; }
+.layout-skill { width: 44px; height: 44px; border-radius: 50%; border-color: rgba(255,215,106,.7); color: #ffeab5; }
+.layout-skill span { font-size: 13px; }
+.layout-pad.is-dragging { border-color: #fff; box-shadow: 0 0 24px rgba(141,255,208,.55); }
+.fps-monitor { position: absolute; top: calc(var(--safe-top) + 8px); left: 50%; z-index: 45; transform: translateX(-50%); display: flex; align-items: baseline; gap: 4px; padding: 3px 8px; border: 1px solid rgba(143,255,208,.15); border-radius: 999px; background: rgba(2,14,11,.62); color: rgba(198,238,223,.72); font-family: var(--font-mono); font-size: 8px; pointer-events: none; }
+.fps-monitor.is-hidden { display: none; }
+.fps-monitor b { color: #8dffd0; font-size: 11px; font-weight: 600; }
+.fps-monitor span { letter-spacing: .08em; }
+.fps-monitor em { margin-left: 4px; color: rgba(198,238,223,.38); font-style: normal; }
+body.ui-hide-score .score-panel,
+body.ui-hide-leaderboard .leaderboard,
+body.ui-hide-minimap .minimap-panel,
+body.ui-hide-killfeed .kill-feed,
+body.ui-hide-buffs .buff-tray,
+body.ui-hide-boost .boost-panel,
+body.ui-hide-skill #btn-ultimate,
+body.ui-hide-joystick .joystick-wrap,
+body.ui-hide-touchboost .boost-wrap { display: none !important; }
+body[data-device="mobile"] .joystick { width: calc(128px * var(--joy-scale, 1)) !important; height: calc(128px * var(--joy-scale, 1)) !important; }
+body[data-device="mobile"] .joystick-knob { width: calc(54px * var(--joy-scale, 1)) !important; height: calc(54px * var(--joy-scale, 1)) !important; }
+body[data-device="mobile"] .boost-button { width: calc(98px * var(--boost-scale, 1)) !important; height: calc(98px * var(--boost-scale, 1)) !important; }
+body[data-device="mobile"] #btn-ultimate { left: var(--skill-x, 50%) !important; bottom: var(--skill-y, 30%) !important; transform: translate(-50%, 50%) scale(var(--skill-scale, 1)) !important; transform-origin: center center; }
+@media (max-width: 760px), (max-height: 560px) {
+  .settings-columns { grid-template-columns: 1fr; }
+  .settings-panel-wide { width: 96vw; max-height: 94vh; }
+  .ui-toggle-grid { grid-template-columns: repeat(3, 1fr); }
+  .settings-grid-three { grid-template-columns: 1fr; }
+  .layout-board { aspect-ratio: 16/6.5; }
+  body[data-device="mobile"] .joystick { width: calc(104px * var(--joy-scale, 1)) !important; height: calc(104px * var(--joy-scale, 1)) !important; }
+  body[data-device="mobile"] .joystick-knob { width: calc(44px * var(--joy-scale, 1)) !important; height: calc(44px * var(--joy-scale, 1)) !important; }
+  body[data-device="mobile"] .boost-button { width: calc(82px * var(--boost-scale, 1)) !important; height: calc(82px * var(--boost-scale, 1)) !important; }
+}
+
+.layout-pad span { pointer-events: none; }
+.layout-board { touch-action: none; }
+@media (max-width: 760px), (max-height: 560px) {
+  .layout-joy { width: 72px; height: 72px; }
+  .layout-boost { width: 68px; height: 68px; }
+  .layout-skill { width: 48px; height: 48px; }
+}
+
+/* 每个触控键的尺寸拖拽点与大号触摸标签 */
+.layout-pad { display: flex; flex-direction: column; gap: 2px; justify-content: center; overflow: visible; }
+.layout-pad span { line-height: 1; }
+.layout-size { color: rgba(197, 245, 224, .58); font: 500 7px/1 var(--font-mono); font-style: normal; letter-spacing: 0; }
+.layout-resize { position: absolute; right: -8px; bottom: -8px; width: 26px; height: 26px; border: 2px solid #061b14; border-radius: 50%; background: #8dffd0; box-shadow: 0 0 10px rgba(141,255,208,.65); cursor: nwse-resize; touch-action: none; }
+.layout-resize::after { content: ""; position: absolute; inset: 6px; border-right: 1.5px solid #062219; border-bottom: 1.5px solid #062219; }
+.layout-pad.is-resizing { border-color: #fff; box-shadow: 0 0 26px rgba(141,255,208,.65); }
+#btn-settings-hud svg { width: 17px; height: 17px; }
+
+/* 更新日志 */
+.changelog-panel { width: min(92vw, 720px); max-height: 90vh; overflow-y: auto; }
+.changelog-list { display: grid; gap: 10px; margin: 12px 0 16px; }
+.changelog-entry { padding: 11px 13px; border: 1px solid rgba(143,255,208,.14); border-radius: 9px; background: rgba(2,17,13,.56); }
+.changelog-entry.is-current { border-color: rgba(255,205,111,.38); box-shadow: 0 0 18px rgba(255,205,111,.07); }
+.changelog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.changelog-head b { color: #f0d391; font-size: 14px; letter-spacing: .04em; }
+.changelog-head span { color: rgba(190,231,214,.42); font-family: var(--font-mono); font-size: 8px; }
+.changelog-entry ul { margin: 0; padding-left: 16px; color: rgba(214,242,230,.74); font-size: 11px; line-height: 1.75; }
+.changelog-entry li::marker { color: rgba(141,255,208,.6); }
+.changelog-actions { justify-content: flex-end; }
+
+.skill-detail { margin: 8px 0 0; padding-left: 16px; color: rgba(218,242,232,.7); font-size: 10px; line-height: 1.65; }
+.skill-detail li::marker { color: var(--sa, #9ffcff); }
+
+
+/* 手机端简洁技能按钮：圆形图标 + 状态小字，不显示键位 */
+body[data-device="mobile"] .ultimate-button {
+  width: 66px; height: 66px; pointer-events: auto; min-width: 0; padding: 0;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  gap: 0; overflow: visible; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+body[data-device="mobile"] .ultimate-button .ult-orb {
+  width: 48px; height: 48px; font-size: 18px;
+}
+body[data-device="mobile"] .ultimate-button .ult-copy {
+  position: absolute; top: calc(100% + 3px); left: 50%; right: auto;
+  transform: translateX(-50%); display: block; min-width: 0; white-space: nowrap;
+  text-align: center; pointer-events: none;
+}
+body[data-device="mobile"] .ultimate-button .ult-copy b,
+body[data-device="mobile"] .ultimate-button .ult-copy small { display: none !important; }
+body[data-device="mobile"] .ultimate-button .ult-copy em {
+  display: inline-block; padding: 2px 6px; border-radius: 999px;
+  background: rgba(3,18,14,.78); border: 1px solid rgba(155,255,225,.16);
+  color: rgba(210,245,232,.78); font-size: 8px; line-height: 1.1;
+}
+body[data-device="mobile"] .ultimate-button .ult-progress {
+  left: 9px; right: 9px; bottom: 4px; height: 3px; border-radius: 999px;
+}
+body[data-device="mobile"] kbd { display: none !important; }
+body[data-device="mobile"] .key-hint { display: none !important; }
+
+
+/* 玩法规则 */
+.rules-panel { width: min(94vw, 980px); max-height: 92vh; overflow-y: auto; }
+.rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin: 12px 0 16px; }
+.rule-card { padding: 13px 14px; border: 1px solid rgba(143,255,208,.15); border-radius: 10px; background: rgba(2,17,13,.58); }
+.rule-card h3 { margin: 0 0 7px; color: #f2d99a; font-size: 13px; letter-spacing: .08em; }
+.rule-card p, .rule-card li { color: rgba(214,242,230,.72); font-size: 10px; line-height: 1.75; }
+.rule-card p { margin: 0 0 6px; }
+.rule-card ul { margin: 0; padding-left: 16px; }
+.rule-card li::marker { color: rgba(141,255,208,.62); }
+.rule-card strong { color: #fff0ba; font-weight: 600; }
+.rule-goal { border-color: rgba(255,205,111,.3); }
+.rule-victory { grid-column: 1 / -1; border-color: rgba(255,171,92,.35); background: linear-gradient(120deg, rgba(70,32,12,.32), rgba(2,17,13,.58)); }
+.rule-victory h3 { color: #ffc66d; }
+.rules-actions { justify-content: flex-end; }
+@media (max-width: 760px), (max-height: 560px) {
+  .rules-grid { grid-template-columns: 1fr; }
+  .rule-victory { grid-column: auto; }
+}
+
+
+/* 旧版参数样式 */
+.developer-check { grid-column: 1 / -1; flex-direction: row !important; align-items: center; gap: 6px !important; padding-top: 2px; }
+.developer-check input { width: auto !important; accent-color: #8dffd0; }
+.dev-live-panel { width: min(94vw, 720px); max-height: 90vh; overflow-y: auto; }
+.dev-live-grid { grid-template-columns: 1fr 1fr; }
+.dev-live-grid label:nth-child(3) { grid-column: 1 / -1; }
+.dev-live-note { margin: 8px 0 0; color: rgba(190,231,214,.48); font-size: 9px; line-height: 1.7; }
+#btn-pause-dev.is-hidden { display: none !important; }
+@media (max-width: 760px), (max-height: 560px) {
+  .dev-live-grid { grid-template-columns: 1fr 1fr; }
+  .dev-live-panel { width: 96vw; max-height: 94vh; }
+}
